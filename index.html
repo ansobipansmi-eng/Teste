@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre HTML, CSS & JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Apprendre HTML, CSS & JavaScript</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="exercises.html">Exercices</a></li>
+                <li><a href="code-editor.html">Éditeur de Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="intro">
+            <h2>Bienvenue sur votre plateforme d'apprentissage !</h2>
+            <p>Découvrez les bases du développement web de manière interactive. Explorez les tutoriels, testez vos connaissances avec des quiz, pratiquez avec des exercices et codez en direct.</p>
+            <button class="btn-primary" onclick="scrollToSection('tutorials')">Commencer</button>
+        </section>
+
+        <section id="tutorials" class="tutorials">
+            <h2>Tutoriels Interactifs</h2>
+            <div class="tutorial-grid">
+                <div class="tutorial-card" onclick="window.location.href='html-tutorial.html'">
+                    <h3>HTML</h3>
+                    <p>Apprenez la structure des pages web.</p>
+                </div>
+                <div class="tutorial-card" onclick="window.location.href='css-tutorial.html'">
+                    <h3>CSS</h3>
+                    <p>Maîtrisez le style et la mise en page.</p>
+                </div>
+                <div class="tutorial-card" onclick="window.location.href='js-tutorial.html'">
+                    <h3>JavaScript</h3>
+                    <p>Ajoutez de l'interactivité à vos pages.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Fonctionnalités</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Quiz Interactifs</h4>
+                    <p>Testez vos connaissances avec des quiz adaptés à votre niveau.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Exercices Pratiques</h4>
+                    <p>Résolvez des défis pour renforcer vos compétences.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Éditeur de Code</h4>
+                    <p>Pratiquez le codage en temps réel avec notre éditeur intégré.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Plateforme d'Apprentissage Web. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

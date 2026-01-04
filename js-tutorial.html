@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel JavaScript - Apprendre le Développement Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Tutoriel JavaScript</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="exercises.html">Exercices</a></li>
+                <li><a href="code-editor.html">Éditeur de Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tutorial-content">
+            <h2>Introduction à JavaScript</h2>
+            <p>JavaScript est un langage de programmation qui ajoute de l'interactivité aux pages web.</p>
+
+            <h3>Variables et types de données</h3>
+            <div class="code-example">
+                <pre><code>let nom = "Alice";
+const age = 25;
+let estEtudiant = true;</code></pre>
+            </div>
+
+            <h3>Fonctions</h3>
+            <div class="code-example">
+                <pre><code>function saluer(nom) {
+    return "Bonjour, " + nom + "!";
+}
+
+console.log(saluer("Alice"));</code></pre>
+            </div>
+
+            <h3>Événements</h3>
+            <div class="code-example">
+                <pre><code>document.getElementById("monBouton").addEventListener("click", function() {
+    alert("Bouton cliqué !");
+});</code></pre>
+            </div>
+
+            <div class="interactive-example">
+                <h4>Essayez par vous-même :</h4>
+                <textarea id="js-input" rows="10" cols="50">function calculerSomme(a, b) {
+    return a + b;
+}
+
+console.log(calculerSomme(5, 3));</textarea>
+                <button onclick="runJSCode()">Exécuter</button>
+                <div id="js-output" class="output-area"></div>
+            </div>
+        </section>
+
+        <section class="next-steps">
+            <a href="quiz.html" class="btn-primary">Aller aux Quiz</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Plateforme d'Apprentissage Web. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function runJSCode() {
+            const jsCode = document.getElementById('js-input').value;
+            const output = document.getElementById('js-output');
+            try {
+                // Rediriger console.log vers notre output
+                let logs = [];
+                const originalLog = console.log;
+                console.log = function(...args) {
+                    logs.push(args.join(' '));
+                    originalLog.apply(console, args);
+                };
+
+                eval(jsCode);
+
+                output.innerHTML = '<pre>' + logs.join('\n') + '</pre>';
+                console.log = originalLog;
+            } catch (error) {
+                output.innerHTML = '<span style="color: red;">Erreur: ' + error.message + '</span>';
+            }
+        }
+    </script>
+</body>
+</html>

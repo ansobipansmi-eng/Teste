@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Apprendre HTML, CSS & JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Quiz Interactifs</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="exercises.html">Exercices</a></li>
+                <li><a href="code-editor.html">Éditeur de Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="quiz-section">
+            <h2>Testez vos connaissances !</h2>
+
+            <div class="quiz-container">
+                <h3>Quiz HTML</h3>
+                <div class="question">
+                    <p>1. Quelle balise HTML est utilisée pour créer un paragraphe ?</p>
+                    <label><input type="radio" name="q1" value="a"> <p></label><br>
+                    <label><input type="radio" name="q1" value="b"> <div></label><br>
+                    <label><input type="radio" name="q1" value="c"> <span></label><br>
+                    <button onclick="checkAnswer('q1', 'a')">Vérifier</button>
+                    <div id="result-q1"></div>
+                </div>
+
+                <div class="question">
+                    <p>2. Quelle balise est utilisée pour créer un lien hypertexte ?</p>
+                    <label><input type="radio" name="q2" value="a"> <link></label><br>
+                    <label><input type="radio" name="q2" value="b"> <a></label><br>
+                    <label><input type="radio" name="q2" value="c"> <href></label><br>
+                    <button onclick="checkAnswer('q2', 'b')">Vérifier</button>
+                    <div id="result-q2"></div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <h3>Quiz CSS</h3>
+                <div class="question">
+                    <p>3. Quelle propriété CSS change la couleur du texte ?</p>
+                    <label><input type="radio" name="q3" value="a"> background-color</label><br>
+                    <label><input type="radio" name="q3" value="b"> color</label><br>
+                    <label><input type="radio" name="q3" value="c"> font-size</label><br>
+                    <button onclick="checkAnswer('q3', 'b')">Vérifier</button>
+                    <div id="result-q3"></div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <h3>Quiz JavaScript</h3>
+                <div class="question">
+                    <p>4. Comment déclarer une variable en JavaScript ?</p>
+                    <label><input type="radio" name="q4" value="a"> var myVar;</label><br>
+                    <label><input type="radio" name="q4" value="b"> variable myVar;</label><br>
+                    <label><input type="radio" name="q4" value="c"> declare myVar;</label><br>
+                    <button onclick="checkAnswer('q4', 'a')">Vérifier</button>
+                    <div id="result-q4"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Plateforme d'Apprentissage Web. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

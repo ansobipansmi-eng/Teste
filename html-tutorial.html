@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel HTML - Apprendre le Développement Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Tutoriel HTML</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="exercises.html">Exercices</a></li>
+                <li><a href="code-editor.html">Éditeur de Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tutorial-content">
+            <h2>Introduction à HTML</h2>
+            <p>HTML (HyperText Markup Language) est le langage de balisage utilisé pour créer la structure des pages web.</p>
+
+            <h3>Les balises de base</h3>
+            <div class="code-example">
+                <pre><code><!DOCTYPE html>
+<html>
+<head>
+    <title>Ma première page</title>
+</head>
+<body>
+    <h1>Bonjour le monde !</h1>
+    <p>Ceci est un paragraphe.</p>
+</body>
+</html></code></pre>
+            </div>
+
+            <h3>Les éléments importants</h3>
+            <ul>
+                <li><code><h1> à <h6></code> : Titres</li>
+                <li><code><p></code> : Paragraphes</li>
+                <li><code><a></code> : Liens</li>
+                <li><code><img></code> : Images</li>
+                <li><code><ul> et <ol></code> : Listes</li>
+            </ul>
+
+            <div class="interactive-example">
+                <h4>Essayez par vous-même :</h4>
+                <textarea id="html-input" rows="10" cols="50"><h1>Mon titre</h1>
+<p>Mon paragraphe</p></textarea>
+                <button onclick="updatePreview('html-input', 'html-preview')">Aperçu</button>
+                <div id="html-preview" class="preview-area"></div>
+            </div>
+        </section>
+
+        <section class="next-steps">
+            <a href="css-tutorial.html" class="btn-primary">Tutoriel CSS suivant</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Plateforme d'Apprentissage Web. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function updatePreview(inputId, previewId) {
+            const input = document.getElementById(inputId).value;
+            const preview = document.getElementById(previewId);
+            preview.innerHTML = input;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éditeur de Code - Apprendre HTML, CSS & JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Éditeur de Code Interactif</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="exercises.html">Exercices</a></li>
+                <li><a href="code-editor.html">Éditeur de Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="editor-section">
+            <h2>Pratiquez le codage en temps réel !</h2>
+
+            <div class="editor-container">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" onclick="showEditorTab('html')">HTML</button>
+                    <button class="tab-btn" onclick="showEditorTab('css')">CSS</button>
+                    <button class="tab-btn" onclick="showEditorTab('js')">JavaScript</button>
+                </div>
+
+                <div id="html-editor-container" class="editor-panel">
+                    <h3>HTML</h3>
+                    <textarea id="html-editor" rows="15" cols="50"><!DOCTYPE html>
+<html>
+<head>
+    <title>Ma Page</title>
+</head>
+<body>
+    <h1>Bonjour le monde !</h1>
+    <p>Ceci est une page web.</p>
+</body>
+</html></textarea>
+                </div>
+
+                <div id="css-editor-container" class="editor-panel" style="display: none;">
+                    <h3>CSS</h3>
+                    <textarea id="css-editor" rows="15" cols="50">body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+}</textarea>
+                </div>
+
+                <div id="js-editor-container" class="editor-panel" style="display: none;">
+                    <h3>JavaScript</h3>
+                    <textarea id="js-editor" rows="15" cols="50">// Votre code JavaScript ici
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Page chargée !');
+
+    // Exemple : changer la couleur du titre au clic
+    const titre = document.querySelector('h1');
+    titre.addEventListener('click', function() {
+        this.style.color = this.style.color === 'red' ? '#333' : 'red';
+    });
+});</textarea>
+                </div>
+
+                <div class="editor-controls">
+                    <button onclick="runCode()" class="btn-primary">Exécuter le Code</button>
+                    <button onclick="resetEditors()">Réinitialiser</button>
+                </div>
+            </div>
+
+            <div class="output-container">
+                <h3>Aperçu</h3>
+                <iframe id="output-frame" width="100%" height="400"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Plateforme d'Apprentissage Web. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function showEditorTab(tab) {
+            const containers = ['html-editor-container', 'css-editor-container', 'js-editor-container'];
+            containers.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+            document.getElementById(tab + '-editor-container').style.display = 'block';
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function resetEditors() {
+            document.getElementById('html-editor').value = `<!DOCTYPE html>
+<html>
+<head>
+    <title>Ma Page</title>
+</head>
+<body>
+    <h1>Bonjour le monde !</h1>
+    <p>Ceci est une page web.</p>
+</body>
+</html>`;
+
+            document.getElementById('css-editor').value = `body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+}`;
+
+            document.getElementById('js-editor').value = `// Votre code JavaScript ici
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Page chargée !');
+
+    // Exemple : changer la couleur du titre au clic
+    const titre = document.querySelector('h1');
+    titre.addEventListener('click', function() {
+        this.style.color = this.style.color === 'red' ? '#333' : 'red';
+    });
+});`;
+        }
+    </script>
+</body>
+</html>

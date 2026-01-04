@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutoriel CSS - Apprendre le Développement Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Tutoriel CSS</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="html-tutorial.html">HTML</a></li>
+                <li><a href="css-tutorial.html">CSS</a></li>
+                <li><a href="js-tutorial.html">JavaScript</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="exercises.html">Exercices</a></li>
+                <li><a href="code-editor.html">Éditeur de Code</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tutorial-content">
+            <h2>Introduction à CSS</h2>
+            <p>CSS (Cascading Style Sheets) permet de styliser et de mettre en page les éléments HTML.</p>
+
+            <h3>Syntaxe de base</h3>
+            <div class="code-example">
+                <pre><code>sélecteur {
+    propriété: valeur;
+}</code></pre>
+            </div>
+
+            <h3>Couleurs et arrière-plans</h3>
+            <div class="code-example">
+                <pre><code>h1 {
+    color: blue;
+    background-color: lightgray;
+}</code></pre>
+            </div>
+
+            <h3>Marges et padding</h3>
+            <div class="code-example">
+                <pre><code>p {
+    margin: 10px;
+    padding: 15px;
+}</code></pre>
+            </div>
+
+            <div class="interactive-example">
+                <h4>Essayez par vous-même :</h4>
+                <textarea id="css-input" rows="10" cols="50">body {
+    background-color: lightblue;
+}
+
+h1 {
+    color: darkblue;
+    text-align: center;
+}</textarea>
+                <button onclick="updateCSSPreview()">Aperçu</button>
+                <div id="css-preview" class="preview-area">
+                    <h1>Titre d'exemple</h1>
+                    <p>Paragraphe d'exemple avec du texte.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="next-steps">
+            <a href="js-tutorial.html" class="btn-primary">Tutoriel JavaScript suivant</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Plateforme d'Apprentissage Web. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function updateCSSPreview() {
+            const cssCode = document.getElementById('css-input').value;
+            const preview = document.getElementById('css-preview');
+            const style = document.createElement('style');
+            style.textContent = cssCode;
+            preview.appendChild(style);
+        }
+    </script>
+</body>
+</html>
